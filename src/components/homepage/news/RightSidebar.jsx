@@ -1,3 +1,4 @@
+"use client";
 import React from 'react';
 import { IoLogoGithub, IoLogoGoogle } from 'react-icons/io';
 import Image from 'next/image';
@@ -8,15 +9,39 @@ import swimImg from '@/assets/swimming.png';
 import classImg from '@/assets/class.png';
 import playgroundImg from '@/assets/playground.png';
 import bgImg from '@/assets/bg.png';
+import { authClient } from '@/lib/auth-client';
 
 
 const RightSidebar = () => {
+
+    const handleGoogleSignIn = async () => {
+        const data = await authClient.signIn.social({
+            provider: "google",
+        });
+
+        console.log("data", data);
+    }
+    const handleGithubSignIn = async () => {
+        const data = await authClient.signIn.social({
+            provider: "github",
+        });
+
+        console.log("data", data);
+    }
+
     return (
         <div>
             <h2 className="text-lg font-bold my-3">Login With</h2>
             <div className="flex flex-col gap-2 mb-5">
-                <button className='btn btn-outline btn-info'><IoLogoGoogle className='text-lg' />Login with Google</button>
-                <button className='btn btn-outline btn-neutral'><IoLogoGithub className='text-lg' />Login with Github</button>
+                <button
+                    onClick={handleGoogleSignIn}
+                    className='btn btn-outline btn-info'>
+                    <IoLogoGoogle className='text-lg' />Login with Google</button>
+
+                <button
+                    onClick={handleGithubSignIn}
+                    className='btn btn-outline btn-neutral'>
+                    <IoLogoGithub className='text-lg' />Login with Github</button>
             </div>
 
             <h2 className="text-lg font-semibold my-3">Find Us On</h2>
